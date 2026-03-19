@@ -1,0 +1,338 @@
+/* Vintage Museum Style - Classic Elegance with Historical Depth */
+
+/* Root container */
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #F4E4BC 0%, #E8D4A0 100%);
+  position: relative;
+}
+
+.app::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(circle at 25% 25%, transparent 40%, rgba(139, 69, 19, 0.03) 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Vintage Sidebar Navigation */
+.sidebar {
+  width: 280px;
+  background: linear-gradient(180deg, #2C1810 0%, #1A0F08 100%);
+  border-right: 3px solid #B8860B;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 50;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 15px;
+  background: linear-gradient(to right,
+    transparent,
+    rgba(184, 134, 11, 0.3) 50%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.sidebar-header {
+  padding: 32px 24px;
+  background: linear-gradient(135deg, #3C2415 0%, #2C1810 100%);
+  border-bottom: 2px solid #B8860B;
+  position: relative;
+}
+
+.sidebar-header::after {
+  content: '❦';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #D4AF37;
+  font-size: 24px;
+  background: #2C1810;
+  padding: 0 10px;
+  z-index: 2;
+}
+
+.sidebar-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #D4AF37;
+  text-align: center;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  letter-spacing: 1px;
+}
+
+.sidebar-header p {
+  font-family: 'Crimson Text', serif;
+  font-size: 14px;
+  color: #B8860B;
+  text-align: center;
+  font-style: italic;
+}
+
+.nav-menu {
+  flex: 1;
+  padding: 24px 0;
+  list-style: none;
+  margin: 0;
+}
+
+.nav-menu li {
+  margin: 8px 0;
+  position: relative;
+}
+
+.nav-menu li::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: -4px;
+  height: 1px;
+  background: linear-gradient(to right,
+    transparent,
+    rgba(184, 134, 11, 0.3),
+    transparent
+  );
+}
+
+.nav-menu li:first-child::before {
+  display: none;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 16px 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #F5F5DC;
+  font-family: 'Crimson Text', serif;
+  font-size: 16px;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  position: relative;
+  letter-spacing: 0.5px;
+}
+
+.nav-btn:hover {
+  background: rgba(184, 134, 11, 0.1);
+  color: #D4AF37;
+  padding-left: 32px;
+}
+
+.nav-btn.active {
+  background: linear-gradient(90deg,
+    rgba(184, 134, 11, 0.2) 0%,
+    rgba(212, 175, 55, 0.1) 50%,
+    rgba(184, 134, 11, 0.2) 100%
+  );
+  color: #D4AF37;
+  border-left: 4px solid #D4AF37;
+  padding-left: 20px;
+}
+
+.nav-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom,
+    #B8860B,
+    #D4AF37,
+    #B8860B
+  );
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  stroke: #B8860B;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover .nav-icon,
+.nav-btn.active .nav-icon {
+  stroke: #D4AF37;
+}
+
+.sidebar-footer {
+  padding: 24px 20px;
+  border-top: 2px solid #B8860B;
+  text-align: center;
+  background: rgba(60, 36, 21, 0.5);
+}
+
+.sidebar-footer p {
+  font-family: 'Crimson Text', serif;
+  font-size: 12px;
+  color: #B8860B;
+  font-style: italic;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  margin-left: 280px;
+  background: transparent;
+  position: relative;
+  z-index: 2;
+}
+
+.main-content::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 280px;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(to bottom,
+    rgba(0, 0, 0, 0.1),
+    transparent
+  );
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .sidebar::after {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right,
+      transparent,
+      rgba(184, 134, 11, 0.3),
+      transparent
+    );
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 16px 0;
+    gap: 8px;
+  }
+
+  .nav-menu li {
+    margin: 0;
+    flex: 0 0 auto;
+  }
+
+  .nav-menu li::before {
+    display: none;
+  }
+
+  .nav-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: 4px;
+    background: rgba(60, 36, 21, 0.7);
+    border: 1px solid rgba(184, 134, 11, 0.3);
+  }
+
+  .nav-btn.active {
+    border: 1px solid #D4AF37;
+    border-left: 1px solid #D4AF37;
+  }
+
+  .nav-btn.active::before {
+    display: none;
+  }
+
+  .nav-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sidebar-header,
+  .sidebar-footer {
+    display: block;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .main-content::before {
+    left: 0;
+  }
+}
+
+/* Section spacing */
+section {
+  scroll-margin-top: 20px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Vintage utility classes */
+.vintage-shadow {
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 15px rgba(184, 134, 11, 0.1);
+}
+
+.vintage-text-shadow {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Ornament decorations */
+.ornament-left::before,
+.ornament-right::after {
+  content: '❦';
+  color: #D4AF37;
+  font-size: 20px;
+  margin: 0 12px;
+  opacity: 0.7;
+}
